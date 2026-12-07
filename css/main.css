@@ -1,1 +1,169 @@
-*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif} header,main{max-width:1200px;margin:auto;padding:var(--space)} header{display:flex;justify-content:space-between;align-items:center} .stats,.projects,.toolbar{display:grid;gap:var(--space);margin-block:var(--space)} .stats>div,.project{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:var(--space);min-width:0;overflow-wrap:anywhere} .stats strong{display:block;font-size:1.5rem} button,input,select,textarea{font:inherit;max-width:100%;padding:8px;border:1px solid var(--border);border-radius:6px} button{cursor:pointer;background:var(--accent);color:var(--on-accent)} label{display:grid;gap:4px} dialog{max-width:min(480px,90vw);background:var(--surface);color:var(--text);border:1px solid var(--border)} :focus-visible{outline:3px solid var(--accent);outline-offset:3px} [hidden]{display:none!important} /* TODO: desktop grid, responsive toolbar, component states, dialog spacing. */
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.5 system-ui, sans-serif
+}
+
+header,
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: var(--space)
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center
+}
+
+.stats,
+.projects,
+.toolbar {
+    display: grid;
+    gap: var(--space);
+    margin-block: var(--space)
+}
+
+.stats>div,
+.project {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--space);
+    min-width: 0;
+    overflow-wrap: anywhere
+}
+
+.stats strong {
+    display: block;
+    font-size: 1.5rem
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    max-width: 100%;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px
+}
+
+button {
+    cursor: pointer;
+    background: var(--accent);
+    color: var(--on-accent)
+}
+
+label {
+    display: grid;
+    gap: 4px
+}
+
+dialog {
+    max-width: min(480px, 90vw);
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border)
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px
+}
+
+[hidden] {
+    display: none !important
+}
+
+header, main { max-width: 1232px; }
+header { gap: 8px; min-height: 78px; }
+header strong { font-size: clamp(1.125rem, 4vw, 1.375rem); }
+h1 { margin: 0; font-size: clamp(1.65rem, 4vw, 1.875rem); }
+
+.stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(7px, 1vw, 16px);
+}
+.stats > div {
+  padding: clamp(8px, 1vw, 12px);
+  font-size: 0.8rem;
+}
+.stats strong { font-size: 1.625rem; }
+
+.toolbar, .projects { grid-template-columns: minmax(0, 1fr); }
+.toolbar { align-items: end; }
+label { min-width: 0; }
+
+.toolbar :is(input, select, button),
+.project select,
+#form :is(input, textarea) {
+  width: 100%;
+  min-width: 0;
+}
+
+button, input, select, textarea { min-height: 42px; }
+input, select, textarea, #add {
+  background: var(--surface);
+  color: var(--text);
+}
+button:disabled { cursor: default; opacity: 0.7; }
+
+.project {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+.project h2, .project p { margin: 0; }
+.project h2 { font-size: 1.125rem; }
+.project label, .project-progress { font-size: 0.875rem; }
+.project progress {
+  display: block;
+  width: 100%;
+  height: 0.625rem;
+  margin-block-start: 5px;
+  accent-color: var(--accent);
+}
+.project [data-action="delete"] {
+  justify-self: start;
+  padding-inline: 0;
+  border-color: transparent;
+  background: transparent;
+  color: var(--danger);
+}
+
+dialog {
+  width: min(480px, calc(100% - 32px));
+  padding: var(--space);
+  border-radius: var(--radius);
+}
+dialog h2 { margin-top: 0; }
+dialog::backdrop { background: rgb(0 0 0 / 55%); }
+#form { display: grid; gap: 12px; }
+#form textarea { min-height: 6rem; resize: vertical; }
+#form [aria-invalid="true"] { border-color: var(--danger); }
+#form-error, #storage-warning { color: var(--danger); }
+#message:empty, #form-error:empty, #storage-warning:empty { margin: 0; }
+
+@media (min-width: 640px) {
+  .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 768px) {
+  .toolbar {
+    grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* TODO: desktop grid, responsive toolbar, component states, dialog spacing. */

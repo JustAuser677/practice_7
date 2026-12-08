@@ -2,8 +2,10 @@ const defaultProgress = { new: 0, in_progress: 50, done: 100 };
 
 export const state = {
   projects: [],
-  query: '',
+  createdProjectId: null,
+  query: null,
   filter: 'all',
+  sort: 'original',
   theme: null,
   phase: 'loading',
   warning: '',
@@ -39,14 +41,22 @@ export function isProjectList(value) {
 }
 
 export function getVisibleProjects() {
-  const query = state.query.trim().toLowerCase();
+  const query = (state.query ?? '').trim().toLowerCase();
 
-  return state.projects.filter(({ title, description, status }) => {
+  const projects = state.projects.filter(({ title, description, status }) => {
     const matchesSearch = title.toLowerCase().includes(query) ||
       description.toLowerCase().includes(query);
 
     return matchesSearch && (state.filter === 'all' || status === state.filter);
   });
+
+  if (state.sort === 'title') {
+    projects.sort((a, b) => a.title.localeCompare(b.title, 'ru'));
+  } else if (state.sort === 'progress') {
+    projects.sort((a, b) => b.progress - a.progress);
+  }
+
+  return projects;
 }
 
 export function getStats() {
@@ -58,13 +68,16 @@ export function getStats() {
 }
 
 export function addProject(title, description) {
-  state.projects.push({
+  const project = {
     id: crypto.randomUUID(),
     title,
     description,
     status: 'new',
     progress: 0,
-  });
+  };
+
+  state.projects.push(project);
+  return project.id;
 }
 
 export function changeStatus(id, status) {
@@ -80,4 +93,5 @@ export function changeStatus(id, status) {
 
 export function removeProject(id) {
   state.projects = state.projects.filter((project) => project.id !== id);
+  if (state.createdProjectId === id) state.createdProjectId = null;
 }

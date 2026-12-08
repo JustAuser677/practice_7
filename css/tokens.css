@@ -10,6 +10,8 @@
     --radius: 12px;
 
     --danger: #a32435;
+    --success-text: #166534;
+    --success-bg: #e4f6eb;
 }
 
 :root[data-theme="dark"] {
@@ -21,6 +23,8 @@
     --accent: #9ec8de;
     --on-accent: #14202d;
     --danger: #ffadb9;
+    --success-text: #b1efc6;
+    --success-bg: #193b2d;
 }
 
 /* TODO: adapt tokens from previous practice. */

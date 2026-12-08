@@ -6,6 +6,8 @@ import { render, systemTheme } from './render.js';
 
 const list = document.querySelector('#projects');
 const add = document.querySelector('#add');
+const searchForm = document.querySelector('#search-form');
+const query = document.querySelector('#query');
 const dialog = document.querySelector('#dialog');
 const form = document.querySelector('#form');
 const formError = document.querySelector('#form-error');
@@ -22,7 +24,7 @@ async function loadProjects() {
   try {
     saved = readStorage();
   } catch {
-    state.warning = 'Не удалось прочитать сохранение. Загружаем исходные данные.';
+    state.warning = 'Не удалось прочитать сохранение.';
   }
 
   try {
@@ -70,6 +72,12 @@ function showFormError(input, message) {
   input.focus();
 }
 
+function resetSearchAndFilter() {
+  state.query = null;
+  state.filter = 'all';
+  searchForm.reset();
+}
+
 function submitProject(event) {
   event.preventDefault();
   clearFormError();
@@ -87,9 +95,8 @@ function submitProject(event) {
     return;
   }
 
-  addProject(title, description);
-  state.query = '';
-  state.filter = 'all';
+  state.createdProjectId = addProject(title, description);
+  resetSearchAndFilter();
   form.reset();
   dialog.close();
   saveAndRender();
@@ -104,8 +111,9 @@ function focusCard(id, index, action) {
 }
 
 function bindEvents() {
-  document.querySelector('#query').addEventListener('input', (event) => {
-    state.query = event.target.value;
+  searchForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    state.query = query.value;
     render();
   });
 
@@ -114,18 +122,22 @@ function bindEvents() {
     render();
   });
 
-  document.querySelector('#reset').addEventListener('click', () => {
-    state.query = '';
-    state.filter = 'all';
+  document.querySelector('#sort').addEventListener('change', (event) => {
+    state.sort = event.target.value;
     render();
-    document.querySelector('#query').focus();
+  });
+
+  document.querySelector('#reset').addEventListener('click', () => {
+    resetSearchAndFilter();
+    render();
+    query.focus();
   });
 
   const retry = document.querySelector('#retry');
 
   retry.addEventListener('click', async () => {
     await loadProjects();
-    (state.phase === 'success' ? document.querySelector('#query') : retry).focus();
+    (state.phase === 'success' ? query : retry).focus();
   });
 
   add.addEventListener('click', () => {

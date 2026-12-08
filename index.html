@@ -18,28 +18,42 @@
             <div>В работе <strong id="working">—</strong></div>
             <div>Завершено <strong id="done">—</strong></div>
         </section>
-        <div class="toolbar"><label>Поиск <input id="query" type="search"></label><label>Статус <select id="filter">
-                    <label>
-                        Сортировка
-                        <select id="sort">
-                            <option value="original">Исходный порядок</option>
-                            <option value="title">По названию</option>
-                            <option value="progress">По прогрессу</option>
-                        </select>
-                    </label>
-
+        <div class="toolbar">
+            <form id="search-form" class="project-search" role="search" aria-label="Поиск проектов">
+                <label for="query">Поиск</label>
+                <div class="search-controls">
+                    <input id="query" type="search" disabled>
+                    <button id="search-submit" type="submit" disabled>Найти</button>
+                </div>
+                <p id="search-result" class="search-result" role="status"></p>
+            </form>
+            <label>Статус
+                <select id="filter">
                     <option value="all">Все</option>
                     <option value="new">Новый</option>
                     <option value="in_progress">В работе</option>
                     <option value="done">Завершён</option>
-                </select></label><button id="add">Новый проект</button></div>
-        <p id="message" role="status">Заготовка: реализуйте загрузку данных.</p><button id="retry"
-            hidden>Повторить</button><button id="reset" hidden>Сбросить фильтры</button>
+                </select>
+            </label>
+            <label>Сортировка
+                <select id="sort">
+                    <option value="original">Исходный порядок</option>
+                    <option value="title">По названию</option>
+                    <option value="progress">По прогрессу</option>
+                </select>
+            </label>
+            <button id="add">Новый проект</button>
+        </div>
+        <p id="message" role="status">Загрузка проектов…</p>
+        <p id="storage-warning" role="status"></p>
+        <button id="retry" hidden>Повторить</button>
+        <button id="reset" hidden>Сбросить фильтры</button>
         <section id="projects" class="projects" aria-label="Проекты"></section>
     </main><template id="project-template">
         <article class="project">
+            <p class="project-success" hidden>Проект успешно создан</p>
             <h2></h2>
-            <p></p><label>Статус <select data-action="status">
+            <p class="project-description"></p><label>Статус <select data-action="status">
                     <option value="new">Новый</option>
                     <option value="in_progress">В работе</option>
                     <option value="done">Завершён</option>
